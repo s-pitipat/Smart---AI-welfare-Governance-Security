@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สถาปัตยกรรมและแผนภาพระบบ AI Agent บน Smart อสม.</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        moph: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+        .tab-btn.active {
+            border-bottom-width: 3px;
+            border-color: #16a34a;
+            color: #15803d;
+            font-weight: 600;
+        }
+        .flow-node {
+            transition: all 0.2s ease-in-out;
+        }
+        .flow-node:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <!-- Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-moph-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-moph-100">
+                    <i class="fa-solid me-0 fa-robot text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900 leading-tight">AI Agent สำหรับ Smart อสม.</h1>
+                    <p class="text-xs text-slate-500">เอกสารสถาปัตยกรรมและกระบวนการทำงานระบบ </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-lg text-xs font-medium">
+                <span class="px-2.5 py-1 bg-white rounded-md text-slate-700 shadow-sm">เวอร์ชัน 1.0</span>
+                <span class="px-2.5 py-1 text-slate-500">สถานะ: พร้อมดำเนินการ</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Executive Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">เป้าหมายหลัก</div>
+                    <div class="text-sm font-semibold text-slate-800">คัดกรอง 9 ด้านด้วย AI</div>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-microphone"></i>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">ความแม่นยำภาษาถิ่น</div>
+                    <div class="text-sm font-semibold text-slate-800">≥ 90% (STT Engine)</div>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">ความมั่นคงปลอดภัย</div>
+                    <div class="text-sm font-semibold text-slate-800">AES-256 + PDPA 100%</div>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">ระยะเวลาโครงการ</div>
+                    <div class="text-sm font-semibold text-slate-800">6 เดือน (4 เฟสหลัก)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm mb-8 overflow-hidden">
+            <div class="border-b border-slate-200 flex overflow-x-auto scrollbar-none px-4 bg-slate-50/50">
+                <button onclick="switchTab('tab-workflow')" id="btn-tab-workflow" class="tab-btn active px-6 py-4 text-sm font-medium text-slate-600 hover:text-moph-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-diagram-project"></i> 1. ผังกระบวนการทำงาน (Workflow Map)
+                </button>
+                <button onclick="switchTab('tab-modules')" id="btn-tab-modules" class="tab-btn px-6 py-4 text-sm font-medium text-slate-600 hover:text-moph-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-cubes"></i> 2. คุณลักษณะเทคนิค (Core Modules)
+                </button>
+                <button onclick="switchTab('tab-governance')" id="btn-tab-governance" class="tab-btn px-6 py-4 text-sm font-medium text-slate-600 hover:text-moph-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-user-shield"></i> 3. ธรรมาภิบาลและความปลอดภัย
+                </button>
+                <button onclick="switchTab('tab-kpi')" id="btn-tab-kpi" class="tab-btn px-6 py-4 text-sm font-medium text-slate-600 hover:text-moph-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-list-check"></i> 4. ตัวชี้วัด (Acceptance Criteria)
+                </button>
+                <button onclick="switchTab('tab-roadmap')" id="btn-tab-roadmap" class="tab-btn px-6 py-4 text-sm font-medium text-slate-600 hover:text-moph-600 whitespace-nowrap transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-days"></i> 5. แผนงาน 6 เดือน (Roadmap)
+                </button>
+            </div>
+
+            <!-- TAB 1: WORKFLOW MAP -->
+            <div id="tab-workflow" class="tab-content p-6">
+                <div class="mb-6">
+                    <h2 class="text-lg font-bold text-slate-900 mb-1">ภาพรวมกระบวนการทำงาน (End-to-End Workflow Map)</h2>
+                    <p class="text-sm text-slate-500">แสดงขั้นตอนตั้งแต่การเก็บข้อมูลในชุมชน การประมวลผลด้วย AI การยืนยันข้อมูลโดยมนุษย์ และการส่งต่อ รพ.สต.</p>
+                </div>
+
+                <!-- Visual Diagram Container -->
+                <div class="space-y-6">
+                    <!-- Step 1: Input -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <div class="text-xs font-bold text-moph-700 uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-moph-100 text-moph-700 flex items-center justify-center text-xs">1</span>
+                            ขั้นลงพื้นที่และนำเข้าข้อมูล (Data Input Collection)
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="flow-node bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-3 mb-2 text-blue-600">
+                                    <i class="fa-solid fa-microphone-lines text-lg"></i>
+                                    <span class="font-semibold text-slate-800 text-sm">Voice-to-Text (STT)</span>
+                                </div>
+                                <p class="text-xs text-slate-600">รองรับภาษาไทยและภาษาถิ่น (เหนือ/อีสาน/ใต้) ดึงคำสำคัญด้านสุขภาพเข้าแบบฟอร์มอัตโนมัติ</p>
+                            </div>
+                            <div class="flow-node bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-3 mb-2 text-purple-600">
+                                    <i class="fa-solid fa-pills text-lg"></i>
+                                    <span class="font-semibold text-slate-800 text-sm">Computer Vision (ซองยา)</span>
+                                </div>
+                                <p class="text-xs text-slate-600">สแกนซองยา/ฉลากยาผ่านกล้องเพื่อแยกหมวดหมู่และตรวจสอบพฤติกรรมการทานยา</p>
+                            </div>
+                            <div class="flow-node bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-3 mb-2 text-indigo-600">
+                                    <i class="fa-solid fa-person-walking text-lg"></i>
+                                    <span class="font-semibold text-slate-800 text-sm">CV Analysis (TUG Test)</span>
+                                </div>
+                                <p class="text-xs text-slate-600">วิเคราะห์คลิปวิดีโอการเดิน/การลุกยืน เพื่อประเมินความเสี่ยงต่อการตกหกล้ม</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connector Arrow -->
+                    <div class="flex justify-center text-slate-400">
+                        <i class="fa-solid fa-circle-chevron-down text-2xl animate-bounce"></i>
+                    </div>
+
+                    <!-- Step 2: AI Engine & HITL -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-amber-50/60 p-5 rounded-xl border border-amber-200">
+                            <div class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs">2</span>
+                                การประมวลผล (AI Engine & Risk Analysis)
+                            </div>
+                            <ul class="space-y-2 text-xs text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-amber-600 mt-0.5"></i>
+                                    <span>คำนวณและประเมินระดับความเสี่ยงสุขภาพผู้สูงอายุ 9 ด้าน</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-amber-600 mt-0.5"></i>
+                                    <span><strong>XAI Explanation:</strong> แสดงเหตุผลการประเมินให้ อสม. เข้าใจได้ง่าย</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-amber-600 mt-0.5"></i>
+                                    <span>หากค่า Confidence Score &lt; 80% ระบบจะแจ้งเตือนให้ตรวจทาน</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-emerald-50/60 p-5 rounded-xl border border-emerald-200">
+                            <div class="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs">3</span>
+                                การตรวจสอบโดยมนุษย์ (Human-in-the-Loop)
+                            </div>
+                            <ul class="space-y-2 text-xs text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5"></i>
+                                    <span>อสม. ตรวจสอบความถูกต้องของข้อมูลที่ AI สรุปก่อนกดส่ง</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5"></i>
+                                    <span>แสดงคำแนะนำเบื้องต้น (Actionable Advice) ให้ อสม. แนะนำผู้สูงอายุ</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5"></i>
+                                    <span>รองรับการบันทึกแบบ Offline First และซิงก์เมื่อมีสัญญาณ</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Connector Arrow -->
+                    <div class="flex justify-center text-slate-400">
+                        <i class="fa-solid fa-circle-chevron-down text-2xl animate-bounce"></i>
+                    </div>
+
+                    <!-- Step 3: Triage Classification -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center text-xs">4</span>
+                            การจำแนกกลุ่มตามระดับความเสี่ยง (Triage Categorization)
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Green -->
+                            <div class="border-l-4 border-emerald-500 bg-emerald-50/30 p-4 rounded-r-xl">
+                                <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm mb-1">
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                                    กลุ่มติดสังคม (สีเขียว)
+                                </div>
+                                <p class="text-xs text-slate-600">ดูแลตามแผนชุมชน ส่งเสริมสุขภาพและป้องกันภาวะถดถอยอย่างต่อเนื่อง</p>
+                            </div>
+                            <!-- Yellow -->
+                            <div class="border-l-4 border-amber-500 bg-amber-50/30 p-4 rounded-r-xl">
+                                <div class="flex items-center gap-2 text-amber-700 font-bold text-sm mb-1">
+                                    <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+                                    กลุ่มติดบ้าน (สีเหลือง)
+                                </div>
+                                <p class="text-xs text-slate-600">รพ.สต. วางแผนติดตามผลและฟื้นฟูสมรรถภาพเพื่อป้องกันการกลายเป็นผู้ติดเตียง</p>
+                            </div>
+                            <!-- Red -->
+                            <div class="border-l-4 border-rose-500 bg-rose-50/30 p-4 rounded-r-xl">
+                                <div class="flex items-center gap-2 text-rose-700 font-bold text-sm mb-1">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+                                    กลุ่มติดเตียง (สีแดง)
+                                </div>
+                                <p class="text-xs text-slate-600">ส่งสัญญาณเตือนด่วน (Alert) ถึง รพ.สต. พร้อมปักหมุด GIS ให้ทีมหมอครอบครัวลงพื้นที่</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: System Integration -->
+                    <div class="bg-blue-900 text-white p-5 rounded-xl">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <div>
+                                <div class="text-xs font-semibold text-blue-300 uppercase tracking-wider mb-1">ระบบปลายทาง (Target Integration Systems)</div>
+                                <div class="text-base font-bold">รพ.สต. Escalation Dashboard & Public Health Systems</div>
+                                <p class="text-xs text-blue-200 mt-1">ส่งต่อข้อมูลผ่าน API แบบ Real-time/Batching เชื่อมต่อคลังข้อมูล HDC กระทรวงสาธารณสุข และ HIS โรงพยาบาล</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="bg-blue-800 border border-blue-700 px-3 py-1.5 rounded-lg text-xs font-medium">HDC Connected</span>
+                                <span class="bg-blue-800 border border-blue-700 px-3 py-1.5 rounded-lg text-xs font-medium">HIS Interoperable</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB 2: CORE MODULES -->
+            <div id="tab-modules" class="tab-content p-6 hidden">
+                <div class="mb-6">
+                    <h2 class="text-lg font-bold text-slate-900 mb-1">คุณลักษณะทางเทคนิคและโมดูลหลัก (Core Modules & Functions)</h2>
+                    <p class="text-sm text-slate-500">รายละเอียดขอบเขตการทำงานของแต่ละโมดูลในระบบ AI Agent</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
+                                <th class="p-4 rounded-tl-xl">โมดูลหลัก</th>
+                                <th class="p-4">ฟังก์ชันการทำงาน</th>
+                                <th class="p-4 rounded-tr-xl">รายละเอียดทางเทคนิคและเป้าหมาย (Specifications)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-xs text-slate-700">
+                            <tr class="hover:bg-slate-50/50">
+                                <td class="p-4 font-semibold text-slate-900 bg-slate-50/30" rowspan="2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-layer-group text-blue-600"></i>
+                                        Multi-Modal AI Input
+                                    </div>
+                                </td>
+                                <td class="p-4 font-medium text-slate-800">Voice-to-Text (STT)</td>
+                                <td class="p-4 text-slate-600">
+                                    • รองรับภาษาไทยและภาษาถิ่น (ภาษากลาง, เหนือ, อีสาน, ใต้)<br>
+                                    • อัตราความถูกต้องจับใจความ $\ge 90\%$<br>
+                                    • สกัดจับ Health Keywords (เช่น วูบ, จำไม่ได้, ปวดเข่า) และเติมลงฟอร์มอัตโนมัติ
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50">
+                                <td class="p-4 font-medium text-slate-800">Computer Vision (CV)</td>
+                                <td class="p-4 text-slate-600">
+                                    • OCR อ่านฉลากยา/ซองยา เพื่อจัดหมวดหมู่และตรวจสอบการทานยา<br>
+                                    • ประมวลผลคลิปวิดีโอทดสอบ Time Up and Go (TUG Test) เพื่อประเมินความเสี่ยงหกล้ม
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50">
+                                <td class="p-4 font-semibold text-slate-900 bg-slate-50/30" rowspan="2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-calculator text-amber-600"></i>
+                                        Risk Scoring & Triage
+                                    </div>
+                                </td>
+                                <td class="p-4 font-medium text-slate-800">Auto Risk Evaluation</td>
+                                <td class="p-4 text-slate-600">
+                                    • ประเมินความเสี่ยงสุขภาพ 9 ด้านอัตโนมัติ<br>
+                                    • แบ่งกลุ่มผู้สูงอายุเป็น 3 ระดับ: 🟢 สีเขียว (ติดสังคม), 🟡 สีเหลือง (ติดบ้าน), 🔴 สีแดง (ติดเตียง)
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50">
+                                <td class="p-4 font-medium text-slate-800">Actionable Advice</td>
+                                <td class="p-4 text-slate-600">
+                                    • แสดงคำแนะนำสั้นๆ เข้าใจง่าย เพื่อให้ อสม. สามารถสื่อสารและให้ความช่วยเหลือผู้สูงอายุได้ทันทีหน้างาน
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50">
+                                <td class="p-4 font-semibold text-slate-900 bg-slate-50/30" rowspan="2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-network-wired text-purple-600"></i>
+                                        Integration & Dashboard
+                                    </div>
+                                </td>
+                                <td class="p-4 font-medium text-slate-800">Escalation Dashboard</td>
+                                <td class="p-4 text-slate-600">
+                                    • แดชบอร์ดสำหรับเจ้าหน้าที่ รพ.สต.<br>
+                                    • ระบบแจ้งเตือนเคสเสี่ยงสูง (สีแดง/เหลือง) พร้อมระบบ GIS ปักหมุดพิกัดบ้าน<br>
+                                    • สร้างบทสรุปเคส (AI Case Summary) ให้อ่านสรุปได้ในเวลาอันรวดเร็ว
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50">
+                                <td class="p-4 font-medium text-slate-800">System Interoperability</td>
+                                <td class="p-4 text-slate-600">
+                                    • เชื่อมต่อ API กับคลังข้อมูลสุขภาพ (HDC) กระทรวงสาธารณสุข<br>
+                                    • เชื่อมต่อระบบโรงพยาบาล (HIS) แบบ Real-time หรือ Batching ตามมาตรฐานสถาปัตยกรรมภาครัฐ
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: GOVERNANCE & SAFETY -->
+            <div id="tab-governance" class="tab-content p-6 hidden">
+                <div class="mb-6">
+                    <h2 class="text-lg font-bold text-slate-900 mb-1">ธรรมาภิบาลและความปลอดภัย (Governance, Safety & Security)</h2>
+                    <p class="text-sm text-slate-500">กรอบการกำกับดูแลความปลอดภัยตามกฎหมาย PDPA และหลัก AI Ethics</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border border-slate-200 rounded-xl p-5 bg-white shadow-sm">
+                        <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center text-lg font-bold mb-3">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-sm mb-2">Human-in-the-Loop Mechanism</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            กำหนดให้ AI Agent ทำหน้าที่เพียง **"ผู้ช่วยประเมินข้อมูล"** เท่านั้น ข้อมูลการคัดกรองจะไม่ถูกบันทึกเข้าคลังข้อมูลหลักโดยตรงจนกว่า อสม. จะเป็นผู้ตรวจสอบความถูกต้องและกดยืนยันส่งข้อมูลด้วยตนเองเสมอ
+                        </p>
+                    </div>
+
+                    <div class="border border-slate-200 rounded-xl p-5 bg-white shadow-sm">
+                        <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center text-lg font-bold mb-3">
+                            <i class="fa-solid fa-circle-question"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-sm mb-2">Explainable AI (XAI) & Reliability</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            AI ต้องแสดงเหตุผลประกอบการคัดกรองเสมอ (เช่น ทำไมถึงจัดเป็นกลุ่มสีเหลือง) และหากค่าความมั่นใจในการประมวลผลต่ำกว่า 80% (Confidence Score &lt; 0.8) ระบบจะขึ้นป้ายเตือนให้ อสม. ตรวจเช็กข้อมูลซ้ำทันที
+                        </p>
+                    </div>
+
+                    <div class="border border-slate-200 rounded-xl p-5 bg-white shadow-sm">
+                        <div class="w-10 h-10 bg-rose-50 text-rose-600 rounded-lg flex items-center justify-center text-lg font-bold mb-3">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-sm mb-2">Data Privacy & PDPA Compliance</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            มีระบบจัดการ Digital Consent (บันทึกความยินยอมด้วยลายเซ็นดิจิทัลหรือเสียง) ข้อมูลสุขภาพบุคคล (PHR) จะได้รับการเข้ารหัสแบบ AES-256 ทั้งตอนส่งข้อมูล (In-Transit) และการจัดเก็บ (At-Rest)
+                        </p>
+                    </div>
+
+                    <div class="border border-slate-200 rounded-xl p-5 bg-white shadow-sm">
+                        <div class="w-10 h-10 bg-slate-100 text-slate-700 rounded-lg flex items-center justify-center text-lg font-bold mb-3">
+                            <i class="fa-solid fa-wifi"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-sm mb-2">Offline First Architecture</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            สถาปัตยกรรมรองรับการบันทึกข้อมูลในพื้นที่ห่างไกลที่ไม่มีสัญญาณอินเทอร์เน็ต (Offline Mode) และเมื่อเชื่อมต่อสัญญาณอินเทอร์เน็ต ระบบจะทำการซิงก์ข้อมูลและเข้ารหัสส่งไปยังฐานข้อมูลให้อัตโนมัติ
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: ACCEPTANCE CRITERIA -->
+            <div id="tab-kpi" class="tab-content p-6 hidden">
+                <div class="mb-6">
+                    <h2 class="text-lg font-bold text-slate-900 mb-1">ตัวชี้วัดการตรวจรับงาน (Key Acceptance Criteria)</h2>
+                    <p class="text-sm text-slate-500">เกณฑ์การตัดสินและประเมินประสิทธิภาพระบบเพื่อส่งมอบงาน</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center text-xl font-bold">
+                                🎯
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm">AI Model Accuracy</h3>
+                                <p class="text-xs text-slate-500">ความแม่นยำการประเมินระดับความเสี่ยง</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl font-bold text-blue-600">≥ 92%</span>
+                            <div class="text-[10px] text-slate-400">vs Expert Ground Truth</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center text-xl font-bold">
+                                🗣️
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm">Voice Recognition (STT)</h3>
+                                <p class="text-xs text-slate-500">จับใจความภาษาไทยและภาษาถิ่น</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl font-bold text-emerald-600">≥ 90%</span>
+                            <div class="text-[10px] text-slate-400">ทุกสำเนียงท้องถิ่น</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center text-xl font-bold">
+                                ⚡
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm">Performance Speed</h3>
+                                <p class="text-xs text-slate-500">ระยะเวลาประมวลผลของ AI Agent</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl font-bold text-amber-600">≤ 3 วินาที</span>
+                            <div class="text-[10px] text-slate-400">ต่อการส่งข้อมูล 1 ครั้ง</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-purple-100 text-purple-700 rounded-xl flex items-center justify-center text-xl font-bold">
+                                🔒
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm">Security & Compliance Audit</h3>
+                                <p class="text-xs text-slate-500">ผ่านการทดสอบความปลอดภัย</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl font-bold text-purple-600">100%</span>
+                            <div class="text-[10px] text-slate-400">Pen-Test & PDPA Pass</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: ROADMAP -->
+            <div id="tab-roadmap" class="tab-content p-6 hidden">
+                <div class="mb-6">
+                    <h2 class="text-lg font-bold text-slate-900 mb-1">แผนการดำเนินงาน 6 เดือน (Project Roadmap)</h2>
+                    <p class="text-sm text-slate-500">ลำดับขั้นตอนการพัฒนาระบบและส่งมอบงานในแต่ละระยะ</p>
+                </div>
+
+                <div class="relative border-l-2 border-moph-200 ml-4 space-y-8 my-4">
+                    <!-- Phase 1 -->
+                    <div class="relative pl-6">
+                        <span class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-moph-600 ring-4 ring-moph-100"></span>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-slate-800 text-sm">เฟส 1: Foundation & Model Training</span>
+                                <span class="px-2.5 py-0.5 bg-moph-100 text-moph-800 text-[10px] font-semibold rounded-full">เดือนที่ 1 - 2</span>
+                            </div>
+                            <ul class="text-xs text-slate-600 space-y-1">
+                                <li>• ออกแบบ UX/UI แอป Smart อสม. และแดชบอร์ด รพ.สต.</li>
+                                <li>• รวบรวม Dataset เสียงภาษาถิ่น ภาพซองยา และวิดีโอ TUG Test</li>
+                                <li>• พัฒนาและ Fine-tune AI Model ภาษาถิ่นและคีย์เวิร์ดสุขภาพ</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="relative pl-6">
+                        <span class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-blue-600 ring-4 ring-blue-100"></span>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-slate-800 text-sm">เฟส 2: System Development & Integration</span>
+                                <span class="px-2.5 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-semibold rounded-full">เดือนที่ 3 - 4</span>
+                            </div>
+                            <ul class="text-xs text-slate-600 space-y-1">
+                                <li>• พัฒนาระบบ Smart อสม. AI Agent และ รพ.สต. Escalation Dashboard</li>
+                                <li>• เชื่อมต่อ API ร่วมกับฐานข้อมูล HDC และระบบ HIS ของกระทรวงสาธารณสุข</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Phase 3 -->
+                    <div class="relative pl-6">
+                        <span class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-amber-500 ring-4 ring-amber-100"></span>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-slate-800 text-sm">เฟส 3: Pilot Testing & Training</span>
+                                <span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 text-[10px] font-semibold rounded-full">เดือนที่ 5</span>
+                            </div>
+                            <ul class="text-xs text-slate-600 space-y-1">
+                                <li>• ทดสอบระบบในสภาพแวดล้อม Sandbox</li>
+                                <li>• จัดอบรมการใช้งานจริงแก่กลุ่ม อสม. ต้นแบบ (Pilot Users)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Phase 4 -->
+                    <div class="relative pl-6">
+                        <span class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-purple-600 ring-4 ring-purple-100"></span>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-slate-800 text-sm">เฟส 4: Audit, Refinement & Final Delivery</span>
+                                <span class="px-2.5 py-0.5 bg-purple-100 text-purple-800 text-[10px] font-semibold rounded-full">เดือนที่ 6</span>
+                            </div>
+                            <ul class="text-xs text-slate-600 space-y-1">
+                                <li>• ตรวจสอบความปลอดภัย Penetration Testing & Compliance Check ตาม PDPA</li>
+                                <li>• ปรับปรุง AI Model ตามข้อเสนอแนะจากการทดลองใช้งานหน้างาน</li>
+                                <li>• ส่งมอบระบบฉบับสมบูรณ์ พร้อมคู่มือการใช้งานและเอกสารสถาปัตยกรรม</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Tab Switch Script -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(button => button.classList.remove('active'));
+
+            // Show current tab content & set active button
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
